@@ -1,0 +1,54 @@
+[gd_scene load_steps=6 format=3 uid="uid://b0by6u4vbpssx"]
+
+[ext_resource type="Script" uid="uid://dccx5u24lcmsb" path="res://scripts/intro.gd" id="1_i2l1n"]
+[ext_resource type="Texture2D" uid="uid://bmmnpar7j1bpl" path="res://assets/sprites/intro/spr_introimage_1.png" id="2_4bx60"]
+[ext_resource type="PackedScene" uid="uid://cpuhuc7ssmydj" path="res://resources/fadeIn-Out.tscn" id="2_i2l1n"]
+[ext_resource type="FontFile" uid="uid://b6srouvbsvlfh" path="res://resources/fonts/PixelOperator-Bold.ttf" id="3_wfs7u"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_8n18e"]
+font = ExtResource("3_wfs7u")
+font_size = 25
+
+[node name="Intro" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_i2l1n")
+
+[node name="FadeInOut" parent="." instance=ExtResource("2_i2l1n")]
+
+[node name="bg" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = -833.0
+offset_bottom = -409.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(3.6125, 2.7125)
+color = Color(0, 0, 0, 1)
+
+[node name="PowerPointSlides" type="Sprite2D" parent="."]
+position = Vector2(576, 320)
+scale = Vector2(2.71667, 2.71667)
+texture = ExtResource("2_4bx60")
+
+[node name="Text" type="Label" parent="."]
+layout_mode = 0
+offset_left = 304.0
+offset_top = 400.0
+offset_right = 848.0
+offset_bottom = 568.0
+text = "Long ago, two races ruled over Earth:
+HUMANS and MONSTERS."
+label_settings = SubResource("LabelSettings_8n18e")
+horizontal_alignment = 1
+
+[node name="Timer" type="Timer" parent="."]
+
+[connection signal="on_intro_finished" from="." to="." method="_on_on_intro_finished"]
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
